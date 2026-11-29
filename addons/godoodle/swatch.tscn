@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://3in7q5u3kswy"]
+
+[ext_resource type="Script" uid="uid://328e43cqtfss" path="res://addons/godoodle/swatch.gd" id="1_swatch"]
+
+[node name="Swatch" type="Button" unique_id=1331410331]
+custom_minimum_size = Vector2(28, 28)
+focus_mode = 0
+script = ExtResource("1_swatch")

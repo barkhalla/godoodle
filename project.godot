@@ -13,3 +13,8 @@ config_version=5
 config/name="Godoodle"
 config/description="Development project for the Godoodle addon."
 config/features=PackedStringArray("4.6")
+config/icon="res://addons/godoodle/icon.svg"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godoodle/plugin.cfg")

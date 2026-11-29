@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://f5i5qdfoi715"]
+
+[node name="EditButton" type="Button" unique_id=654801571]
+text = "Edit in Godoodle"

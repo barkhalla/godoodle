@@ -1,0 +1,547 @@
+[gd_scene format=3 uid="uid://66cyoswn33lh"]
+
+[ext_resource type="Script" uid="uid://bnyyxxlqjrt0l" path="res://addons/godoodle/panel.gd" id="1_panel"]
+[ext_resource type="Script" uid="uid://b6gels46m82jj" path="res://addons/godoodle/canvas.gd" id="2_canvas"]
+[ext_resource type="PackedScene" uid="uid://3in7q5u3kswy" path="res://addons/godoodle/swatch.tscn" id="4_swatch"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_tools"]
+
+[node name="Godoodle" type="MarginContainer" unique_id=310141116]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_panel")
+
+[node name="Rows" type="VBoxContainer" parent="." unique_id=1049753444]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FileBar" type="HBoxContainer" parent="Rows" unique_id=588135102]
+layout_mode = 2
+
+[node name="NameEdit" type="LineEdit" parent="Rows/FileBar" unique_id=1093387247]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+tooltip_text = "File name of the doodle"
+text = "doodle"
+placeholder_text = "doodle name"
+
+[node name="SizeOption" type="OptionButton" parent="Rows/FileBar" unique_id=1039951]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Frame size of a new doodle"
+selected = 2
+item_count = 7
+popup/item_0/text = "16 px"
+popup/item_0/id = 16
+popup/item_1/text = "32 px"
+popup/item_1/id = 32
+popup/item_2/text = "64 px"
+popup/item_2/id = 64
+popup/item_3/text = "96 px"
+popup/item_3/id = 96
+popup/item_4/text = "128 px"
+popup/item_4/id = 128
+popup/item_5/text = "256 px"
+popup/item_5/id = 256
+popup/item_6/text = "512 px"
+popup/item_6/id = 512
+
+[node name="New" type="Button" parent="Rows/FileBar" unique_id=1549968065]
+layout_mode = 2
+text = "New"
+
+[node name="Open" type="Button" parent="Rows/FileBar" unique_id=129384288]
+layout_mode = 2
+tooltip_text = "Open a SpriteFrames file"
+text = "Open…"
+
+[node name="Import" type="Button" parent="Rows/FileBar" unique_id=714586365]
+layout_mode = 2
+tooltip_text = "Start from a PNG image or sprite sheet"
+text = "Import…"
+
+[node name="Save" type="Button" parent="Rows/FileBar" unique_id=2075596668]
+layout_mode = 2
+text = "Save"
+
+[node name="AddToScene" type="Button" parent="Rows/FileBar" unique_id=2050272341]
+layout_mode = 2
+tooltip_text = "Save, then add the doodle as an animated sprite to the open scene"
+text = "Save and add to scene"
+
+[node name="Gif" type="Button" parent="Rows/FileBar" unique_id=1779051273]
+layout_mode = 2
+tooltip_text = "Write the current animation as an animated GIF"
+text = "Export GIF…"
+
+[node name="Status" type="Label" parent="Rows/FileBar" unique_id=1259572844]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+clip_text = true
+
+[node name="Body" type="HBoxContainer" parent="Rows" unique_id=1308683522]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Tools" type="VBoxContainer" parent="Rows/Body" unique_id=232037933]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="Brush" type="Button" parent="Rows/Body/Tools" unique_id=2012676297]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_tools")
+text = "Brush (B)"
+
+[node name="Eraser" type="Button" parent="Rows/Body/Tools" unique_id=881547131]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "The right mouse button also erases"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tools")
+text = "Eraser (E)"
+
+[node name="Fill" type="Button" parent="Rows/Body/Tools" unique_id=70344606]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tools")
+text = "Fill (G)"
+
+[node name="Pick" type="Button" parent="Rows/Body/Tools" unique_id=1414462714]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Alt-click picks a colour with any tool"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tools")
+text = "Pick colour (I)"
+
+[node name="Select" type="Button" parent="Rows/Body/Tools" unique_id=1233917705]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Drag a box, then drag inside it to move the pixels"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tools")
+text = "Select (M)"
+
+[node name="SizeLabel" type="Label" parent="Rows/Body/Tools" unique_id=2004575161]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Size 3"
+
+[node name="SizeSlider" type="HSlider" parent="Rows/Body/Tools" unique_id=108664482]
+layout_mode = 2
+min_value = 1.0
+max_value = 32.0
+value = 3.0
+
+[node name="Smooth" type="CheckButton" parent="Rows/Body/Tools" unique_id=2102943597]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Soft-edged, steadied lines instead of hard pixels. Best at 128 px and larger."
+text = "Smooth lines"
+
+[node name="ColorButton" type="ColorPickerButton" parent="Rows/Body/Tools" unique_id=831680543]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="Palette" type="GridContainer" parent="Rows/Body/Tools" unique_id=74901319]
+layout_mode = 2
+columns = 4
+
+[node name="Black" parent="Rows/Body/Tools/Palette" unique_id=1749433882 instance=ExtResource("4_swatch")]
+layout_mode = 2
+
+[node name="White" parent="Rows/Body/Tools/Palette" unique_id=2032203384 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Grey" parent="Rows/Body/Tools/Palette" unique_id=155670668 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.541, 0.541, 0.541, 1)
+
+[node name="Brown" parent="Rows/Body/Tools/Palette" unique_id=1910773877 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.545, 0.353, 0.169, 1)
+
+[node name="Red" parent="Rows/Body/Tools/Palette" unique_id=1711629207 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.878, 0.235, 0.196, 1)
+
+[node name="Orange" parent="Rows/Body/Tools/Palette" unique_id=1698513504 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.941, 0.541, 0.141, 1)
+
+[node name="Yellow" parent="Rows/Body/Tools/Palette" unique_id=889260073 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.969, 0.816, 0.22, 1)
+
+[node name="Green" parent="Rows/Body/Tools/Palette" unique_id=1930294185 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.298, 0.686, 0.314, 1)
+
+[node name="Teal" parent="Rows/Body/Tools/Palette" unique_id=1331675585 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.165, 0.616, 0.561, 1)
+
+[node name="Blue" parent="Rows/Body/Tools/Palette" unique_id=329227811 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.208, 0.467, 0.831, 1)
+
+[node name="Purple" parent="Rows/Body/Tools/Palette" unique_id=1299844200 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.482, 0.294, 0.769, 1)
+
+[node name="Pink" parent="Rows/Body/Tools/Palette" unique_id=1397457807 instance=ExtResource("4_swatch")]
+layout_mode = 2
+color = Color(0.91, 0.416, 0.651, 1)
+
+[node name="Onion" type="CheckButton" parent="Rows/Body/Tools" unique_id=1358272134]
+layout_mode = 2
+tooltip_text = "Show the previous frame faintly under this one"
+button_pressed = true
+text = "Onion skin"
+
+[node name="Pressure" type="CheckButton" parent="Rows/Body/Tools" unique_id=2027589012]
+layout_mode = 2
+tooltip_text = "Pressing harder with a pen draws a wider line"
+text = "Pen pressure"
+
+[node name="UndoRow" type="HBoxContainer" parent="Rows/Body/Tools" unique_id=1882192823]
+layout_mode = 2
+
+[node name="Undo" type="Button" parent="Rows/Body/Tools/UndoRow" unique_id=294783817]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Undo"
+
+[node name="Redo" type="Button" parent="Rows/Body/Tools/UndoRow" unique_id=288917128]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Redo"
+
+[node name="Clear" type="Button" parent="Rows/Body/Tools" unique_id=1676060001]
+layout_mode = 2
+text = "Clear frame"
+
+[node name="ZoomRow" type="HBoxContainer" parent="Rows/Body/Tools" unique_id=652432413]
+layout_mode = 2
+
+[node name="ZoomOut" type="Button" parent="Rows/Body/Tools/ZoomRow" unique_id=96913968]
+layout_mode = 2
+tooltip_text = "Zoom out"
+text = "-"
+
+[node name="ZoomLabel" type="Label" parent="Rows/Body/Tools/ZoomRow" unique_id=285244808]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "100%"
+horizontal_alignment = 1
+
+[node name="ZoomIn" type="Button" parent="Rows/Body/Tools/ZoomRow" unique_id=1277002573]
+layout_mode = 2
+tooltip_text = "Zoom in"
+text = "+"
+
+[node name="Fit" type="Button" parent="Rows/Body/Tools/ZoomRow" unique_id=1029538892]
+layout_mode = 2
+tooltip_text = "Show the whole frame"
+text = "Fit"
+
+[node name="Canvas" type="Control" parent="Rows/Body" unique_id=1145220560]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 2
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+mouse_default_cursor_shape = 3
+script = ExtResource("2_canvas")
+
+[node name="AnimBar" type="HBoxContainer" parent="Rows" unique_id=1642735500]
+layout_mode = 2
+
+[node name="AnimLabel" type="Label" parent="Rows/AnimBar" unique_id=2043350192]
+layout_mode = 2
+text = "Animation"
+
+[node name="AnimOption" type="OptionButton" parent="Rows/AnimBar" unique_id=1010142265]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+
+[node name="AnimName" type="LineEdit" parent="Rows/AnimBar" unique_id=1695122550]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "Rename this animation"
+
+[node name="NewAnim" type="Button" parent="Rows/AnimBar" unique_id=281703835]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New animation"
+
+[node name="DeleteAnim" type="Button" parent="Rows/AnimBar" unique_id=2090433767]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Delete animation"
+
+[node name="Loop" type="CheckBox" parent="Rows/AnimBar" unique_id=1030519277]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Loop"
+
+[node name="Separator" type="VSeparator" parent="Rows/AnimBar" unique_id=1956437182]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="Rows/AnimBar" unique_id=382401935]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Play"
+
+[node name="FpsLabel" type="Label" parent="Rows/AnimBar" unique_id=1889871773]
+layout_mode = 2
+text = "FPS"
+
+[node name="Fps" type="SpinBox" parent="Rows/AnimBar" unique_id=1325275932]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 60.0
+value = 8.0
+
+[node name="HoldLabel" type="Label" parent="Rows/AnimBar" unique_id=92318914]
+layout_mode = 2
+text = "Frame hold"
+
+[node name="Hold" type="SpinBox" parent="Rows/AnimBar" unique_id=272754265]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "How long this frame stays, compared with the others"
+min_value = 0.25
+max_value = 20.0
+step = 0.25
+value = 1.0
+suffix = "x"
+
+[node name="Timeline" type="HBoxContainer" parent="Rows" unique_id=1062051706]
+layout_mode = 2
+
+[node name="AddFrame" type="Button" parent="Rows/Timeline" unique_id=2139040910]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Add an empty frame after this one"
+text = "New frame"
+
+[node name="CopyFrame" type="Button" parent="Rows/Timeline" unique_id=1094064437]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Add copies of the selected frames after them"
+text = "Duplicate"
+
+[node name="DeleteFrame" type="Button" parent="Rows/Timeline" unique_id=1543917779]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+disabled = true
+text = "Delete"
+
+[node name="MoveLeft" type="Button" parent="Rows/Timeline" unique_id=1082629345]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Move this frame earlier"
+disabled = true
+text = "<"
+
+[node name="MoveRight" type="Button" parent="Rows/Timeline" unique_id=404823244]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Move this frame later"
+disabled = true
+text = ">"
+
+[node name="SplitFrames" type="Button" parent="Rows/Timeline" unique_id=1042415245]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Move the selected frames into a new animation"
+disabled = true
+text = "To new animation"
+
+[node name="Scroll" type="ScrollContainer" parent="Rows/Timeline" unique_id=2073914189]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_scroll_mode = 0
+
+[node name="Frames" type="HBoxContainer" parent="Rows/Timeline/Scroll" unique_id=947436917]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlayTimer" type="Timer" parent="." unique_id=1485478840]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="OpenDialog" type="FileDialog" parent="." unique_id=1139042549]
+unique_name_in_owner = true
+title = "Open a doodle"
+ok_button_text = "Open"
+mode_overrides_title = false
+file_mode = 0
+filters = PackedStringArray("*.tres ; SpriteFrames")
+
+[node name="ImportDialog" type="FileDialog" parent="." unique_id=723355249]
+unique_name_in_owner = true
+title = "Import a PNG"
+ok_button_text = "Import"
+mode_overrides_title = false
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png ; PNG images")
+
+[node name="GifDialog" type="FileDialog" parent="." unique_id=1907584869]
+unique_name_in_owner = true
+title = "Export a GIF"
+mode_overrides_title = false
+access = 2
+filters = PackedStringArray("*.gif ; Animated GIF")
+
+[node name="SliceDialog" type="ConfirmationDialog" parent="." unique_id=1194187681]
+unique_name_in_owner = true
+title = "Import as frames"
+ok_button_text = "Import"
+
+[node name="Grid" type="GridContainer" parent="SliceDialog" unique_id=1892878530]
+columns = 2
+
+[node name="AcrossLabel" type="Label" parent="SliceDialog/Grid" unique_id=953624980]
+layout_mode = 2
+text = "Frames across"
+
+[node name="SliceAcross" type="SpinBox" parent="SliceDialog/Grid" unique_id=647735416]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 64.0
+value = 1.0
+
+[node name="DownLabel" type="Label" parent="SliceDialog/Grid" unique_id=271486761]
+layout_mode = 2
+text = "Frames down"
+
+[node name="SliceDown" type="SpinBox" parent="SliceDialog/Grid" unique_id=1945114789]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 64.0
+value = 1.0
+
+[node name="SliceRows" type="CheckBox" parent="SliceDialog/Grid" unique_id=1532920916]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Make one animation from each row of the sheet. Empty cells at the end of a row are skipped."
+text = "Each row is an animation"
+
+[node name="DiscardDialog" type="ConfirmationDialog" parent="." unique_id=13839610]
+unique_name_in_owner = true
+title = "Unsaved doodle"
+ok_button_text = "Discard"
+dialog_text = "This doodle has changes that are not saved. Discard them?"
+
+[node name="OverwriteDialog" type="ConfirmationDialog" parent="." unique_id=1046707354]
+unique_name_in_owner = true
+title = "Replace file"
+ok_button_text = "Replace"
+
+[connection signal="pressed" from="Rows/FileBar/New" to="." method="_on_new_pressed"]
+[connection signal="pressed" from="Rows/FileBar/Open" to="." method="_on_open_pressed"]
+[connection signal="pressed" from="Rows/FileBar/Import" to="." method="_on_import_pressed"]
+[connection signal="pressed" from="Rows/FileBar/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="Rows/FileBar/AddToScene" to="." method="_on_add_to_scene_pressed"]
+[connection signal="pressed" from="Rows/FileBar/Gif" to="." method="_on_gif_pressed"]
+[connection signal="pressed" from="Rows/Body/Tools/Brush" to="." method="_on_tool_pressed" binds= [0]]
+[connection signal="pressed" from="Rows/Body/Tools/Eraser" to="." method="_on_tool_pressed" binds= [1]]
+[connection signal="pressed" from="Rows/Body/Tools/Fill" to="." method="_on_tool_pressed" binds= [2]]
+[connection signal="pressed" from="Rows/Body/Tools/Pick" to="." method="_on_tool_pressed" binds= [3]]
+[connection signal="pressed" from="Rows/Body/Tools/Select" to="." method="_on_tool_pressed" binds= [4]]
+[connection signal="value_changed" from="Rows/Body/Tools/SizeSlider" to="." method="_on_size_changed"]
+[connection signal="toggled" from="Rows/Body/Tools/Smooth" to="." method="_on_smooth_toggled"]
+[connection signal="color_changed" from="Rows/Body/Tools/ColorButton" to="." method="_on_color_changed"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Black" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/White" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Grey" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Brown" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Red" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Orange" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Yellow" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Green" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Teal" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Blue" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Purple" to="." method="_on_color_picked"]
+[connection signal="picked" from="Rows/Body/Tools/Palette/Pink" to="." method="_on_color_picked"]
+[connection signal="toggled" from="Rows/Body/Tools/Onion" to="." method="_on_onion_toggled"]
+[connection signal="toggled" from="Rows/Body/Tools/Pressure" to="." method="_on_pressure_toggled"]
+[connection signal="pressed" from="Rows/Body/Tools/UndoRow/Undo" to="." method="_on_undo_pressed"]
+[connection signal="pressed" from="Rows/Body/Tools/UndoRow/Redo" to="." method="_on_redo_pressed"]
+[connection signal="pressed" from="Rows/Body/Tools/Clear" to="." method="_on_clear_pressed"]
+[connection signal="pressed" from="Rows/Body/Tools/ZoomRow/ZoomOut" to="." method="_on_zoom_pressed" binds= [-1]]
+[connection signal="pressed" from="Rows/Body/Tools/ZoomRow/ZoomIn" to="." method="_on_zoom_pressed" binds= [1]]
+[connection signal="pressed" from="Rows/Body/Tools/ZoomRow/Fit" to="." method="_on_fit_pressed"]
+[connection signal="color_picked" from="Rows/Body/Canvas" to="." method="_on_color_picked"]
+[connection signal="tool_requested" from="Rows/Body/Canvas" to="." method="_on_canvas_tool_requested"]
+[connection signal="view_changed" from="Rows/Body/Canvas" to="." method="_on_canvas_view_changed"]
+[connection signal="item_selected" from="Rows/AnimBar/AnimOption" to="." method="_on_animation_selected"]
+[connection signal="focus_exited" from="Rows/AnimBar/AnimName" to="." method="_on_animation_renamed"]
+[connection signal="text_submitted" from="Rows/AnimBar/AnimName" to="." method="_on_animation_renamed"]
+[connection signal="pressed" from="Rows/AnimBar/NewAnim" to="." method="_on_new_animation_pressed"]
+[connection signal="pressed" from="Rows/AnimBar/DeleteAnim" to="." method="_on_delete_animation_pressed"]
+[connection signal="toggled" from="Rows/AnimBar/Loop" to="." method="_on_loop_toggled"]
+[connection signal="toggled" from="Rows/AnimBar/Play" to="." method="_on_play_toggled"]
+[connection signal="value_changed" from="Rows/AnimBar/Fps" to="." method="_on_fps_changed"]
+[connection signal="value_changed" from="Rows/AnimBar/Hold" to="." method="_on_hold_changed"]
+[connection signal="pressed" from="Rows/Timeline/AddFrame" to="." method="_on_add_frame_pressed"]
+[connection signal="pressed" from="Rows/Timeline/CopyFrame" to="." method="_on_copy_frame_pressed"]
+[connection signal="pressed" from="Rows/Timeline/DeleteFrame" to="." method="_on_delete_frame_pressed"]
+[connection signal="pressed" from="Rows/Timeline/MoveLeft" to="." method="_on_move_frame_pressed" binds= [-1]]
+[connection signal="pressed" from="Rows/Timeline/MoveRight" to="." method="_on_move_frame_pressed" binds= [1]]
+[connection signal="pressed" from="Rows/Timeline/SplitFrames" to="." method="_on_split_frames_pressed"]
+[connection signal="timeout" from="PlayTimer" to="." method="_on_play_timer_timeout"]
+[connection signal="file_selected" from="OpenDialog" to="." method="open"]
+[connection signal="file_selected" from="ImportDialog" to="." method="_on_import_file_selected"]
+[connection signal="file_selected" from="GifDialog" to="." method="_on_gif_file_selected"]
+[connection signal="confirmed" from="SliceDialog" to="." method="_on_slice_confirmed"]
+[connection signal="canceled" from="DiscardDialog" to="." method="_on_dialog_answered" binds= [false]]
+[connection signal="confirmed" from="DiscardDialog" to="." method="_on_dialog_answered" binds= [true]]
+[connection signal="canceled" from="OverwriteDialog" to="." method="_on_dialog_answered" binds= [false]]
+[connection signal="confirmed" from="OverwriteDialog" to="." method="_on_dialog_answered" binds= [true]]

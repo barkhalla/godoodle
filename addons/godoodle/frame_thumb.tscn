@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bl5ninqq7ypdb"]
+
+[ext_resource type="Script" uid="uid://bfo2our3flki8" path="res://addons/godoodle/frame_thumb.gd" id="1_thumb"]
+[ext_resource type="Texture2D" uid="uid://bh4akmodhmwi7" path="res://addons/godoodle/checker.png" id="2_checker"]
+
+[node name="FrameThumb" type="Button" unique_id=2074736591]
+custom_minimum_size = Vector2(60, 60)
+tooltip_text = "Shift-click or Ctrl/Cmd-click selects several frames. Drag to reorder."
+focus_mode = 0
+toggle_mode = true
+script = ExtResource("1_thumb")
+
+[node name="Paper" type="TextureRect" parent="." unique_id=1006302754]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_checker")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Picture" type="TextureRect" parent="." unique_id=1280663521]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="." unique_id=1368803171]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 30.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 11
+text = "1"
+
+[node name="Current" type="ColorRect" parent="." unique_id=1252807494]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(1, 0.788, 0.235, 1)
