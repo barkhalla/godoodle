@@ -9,3 +9,4 @@
 /.gitattributes export-ignore
 /branding export-ignore
 /examples export-ignore
+/CONTRIBUTING.md export-ignore

@@ -119,8 +119,15 @@ The addon is an editor tool and your game does not need it. To leave it out of b
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Godoodle is not affiliated with or
 endorsed by the Godot Foundation.
 
-The talk bubble in `examples/talk_bubble` is from _The Runic Edda_ by Barkhalla Studios.
+The talk bubble in `examples/talk_bubble` is from _The Runic Edda_ by Barkhalla Studios. It is not
+covered by the MIT license: use it to try Godoodle, not in your own games.
+
 The palette in `examples/palettes` is [comfy52](https://lospec.com/palette-list/comfy52) by bess, from Lospec.
+
+## Contributing
+
+Pull requests are welcome, and code written with AI tools is fine. Generative AI art is not.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Develop
 
