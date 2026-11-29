@@ -1,0 +1,45 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://examples/talk_bubble/talk_bubble.png" id="1_80eji"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nh0et"]
+atlas = ExtResource("1_80eji")
+region = Rect2(0, 0, 15, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwuao"]
+atlas = ExtResource("1_80eji")
+region = Rect2(15, 0, 15, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4twxt"]
+atlas = ExtResource("1_80eji")
+region = Rect2(0, 14, 15, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u63wx"]
+atlas = ExtResource("1_80eji")
+region = Rect2(15, 14, 15, 14)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nh0et")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwuao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4twxt")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_u63wx")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 4.0
+}]
+metadata/godoodle = true
+metadata/godoodle_smooth = false

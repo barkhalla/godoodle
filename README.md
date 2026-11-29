@@ -1,12 +1,15 @@
-# Godoodle
+<p align="center">
+  <img src="branding/godoodle-logo.png" width="96" alt="Godoodle logo">
+</p>
 
-<img src="branding/godoodle-logo.png" width="96" alt="Godoodle logo">
+<h1 align="center">Godoodle</h1>
+<p align="center">Godot 4.6 and 4.7. MIT license</p>
 
 Draw and animate sprites inside the Godot editor. Godoodle adds a **Godoodle** tab next to 2D, 3D
 and Script. What you draw is saved as a PNG sheet and a `SpriteFrames` resource, so it plays in any
 `AnimatedSprite2D` or `AnimatedSprite3D` and needs nothing from the addon at runtime.
 
-Godot 4.6 and 4.7. MIT license.
+<img src="examples/talk_bubble/in-the-editor.gif" width="720" alt="The Godoodle tab inside the Godot editor, turning a talk bubble into a four-frame animation">
 
 ## Install
 
@@ -29,13 +32,13 @@ as a copy.
 
 ### Drawing
 
-| Tool | Key | Notes |
-| --- | --- | --- |
-| Brush | `B` | Size 1 to 32. |
-| Eraser | `E` | The right mouse button erases with any tool. |
-| Fill | `G` | |
-| Pick colour | `I` | Alt-click picks a colour with any tool. |
-| Select | `M` | Drag a box, then drag inside it to move the pixels. |
+| Tool        | Key | Notes                                               |
+| ----------- | --- | --------------------------------------------------- |
+| Brush       | `B` | Size 1 to 32.                                       |
+| Eraser      | `E` | The right mouse button erases with any tool.        |
+| Fill        | `G` |                                                     |
+| Pick colour | `I` | Alt-click picks a colour with any tool.             |
+| Select      | `M` | Drag a box, then drag inside it to move the pixels. |
 
 **Smooth lines** switches a doodle from hard pixels to soft-edged, steadied lines. It suits frames
 of 128 px and larger, and sprites added to a scene then use linear filtering.
@@ -46,15 +49,15 @@ of 128 px and larger, and sprites added to a scene then use linear filtering.
 
 These work when the canvas has focus.
 
-| Key | Action |
-| --- | --- |
-| `Ctrl/Cmd+Z`, with `Shift` to redo | Undo, redo |
-| `Ctrl/Cmd+C`, `X`, `V` | Copy, cut, paste. With no selection, copy takes the whole frame. |
-| `Ctrl/Cmd+A` | Select the whole frame |
-| `Delete` | Clear the selection |
-| `Esc` | Drop the selection |
-| Left, Right | Previous, next frame |
-| `+`, `-` | Zoom |
+| Key                                | Action                                                           |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| `Ctrl/Cmd+Z`, with `Shift` to redo | Undo, redo                                                       |
+| `Ctrl/Cmd+C`, `X`, `V`             | Copy, cut, paste. With no selection, copy takes the whole frame. |
+| `Ctrl/Cmd+A`                       | Select the whole frame                                           |
+| `Delete`                           | Clear the selection                                              |
+| `Esc`                              | Drop the selection                                               |
+| Left, Right                        | Previous, next frame                                             |
+| `+`, `-`                           | Zoom                                                             |
 
 Mouse wheel or pinch zooms. Middle-drag, Space-drag or a two-finger scroll pans. **Fit** shows the
 whole frame again.
@@ -78,6 +81,13 @@ their own, which is how you split a long strip into `idle`, `walk` and so on.
 - **Export GIF…** writes the current animation as an animated GIF, scaled up so small doodles are
   easy to see. GIF has 256 colours and no soft transparency, so smooth doodles lose a little.
 
+## Example
+
+The video at the top is the talk bubble from our game _The Runic Edda_, made into an animation: import it, duplicate it three
+times, pick the bubble's colour and fill over the dots each frame should not show yet, then slow it
+down and hold the last frame. The result is in `examples/talk_bubble`; open `talk_bubble.tres` with
+**Open…** to look at it.
+
 ## Settings
 
 Project Settings > Godoodle > Save Folder sets where new doodles are saved.
@@ -100,6 +110,8 @@ The addon is an editor tool and your game does not need it. To leave it out of b
 `branding/godoodle-logo-godot.svg` includes the Godot Engine logo by Andrea Calabró, used under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Godoodle is not affiliated with or
 endorsed by the Godot Foundation.
+
+The talk bubble in `examples/talk_bubble` is from _The Runic Edda_ by Barkhalla Studios.
 
 ## Develop
 

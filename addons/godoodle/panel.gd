@@ -255,7 +255,8 @@ func _on_slice_confirmed() -> void:
 	%NameEdit.text = _free_name(_import_name)
 	_start(doc, _save_folder(), "")
 	_doc.dirty = true
-	var summary := "Imported %d frames of %d x %d px" % [_doc.total_frames(), frame.x, frame.y]
+	var count := _doc.total_frames()
+	var summary := "Imported %d %s of %d x %d px" % [count, "frame" if count == 1 else "frames", frame.x, frame.y]
 	if _doc.animations.size() > 1:
 		summary += " in %d animations" % _doc.animations.size()
 	var left_out := wanted - _doc.total_frames()
