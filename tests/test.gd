@@ -18,6 +18,7 @@ func _ready() -> void:
 	_animations_and_sheet()
 	_gif()
 	_palettes()
+	_resize()
 	print("GODOODLE: %s" % ("OK" if _failed == 0 else "%d FAILED" % _failed))
 	get_tree().quit(1 if _failed else 0)
 
@@ -228,6 +229,23 @@ func _palettes() -> void:
 	image.fill_rect(Rect2i(0, 0, 2, 2), Color.RED)
 	image.fill_rect(Rect2i(2, 0, 2, 1), Color.BLUE)
 	_check(Palette.from_image(image) == PackedColorArray([Color.RED, Color.BLUE]), "a .png palette gives each colour once, skipping clear pixels")
+
+
+func _resize() -> void:
+	var doc: Document = Document.create(Vector2i(8, 8))
+	doc.frames[0].set_pixel(0, 0, INK)
+	doc.frames[0].set_pixel(4, 4, INK)
+	doc.add_animation()
+	doc.resize(Vector2i(16, 16))
+	_check(doc.size == Vector2i(16, 16) and doc.animations[0]["frames"][0].get_size() == Vector2i(16, 16), "resize changes every frame of every animation")
+	_check(doc.animations[1]["frames"][0].get_size() == Vector2i(16, 16), "resize reaches the other animations")
+	_check(doc.animations[0]["frames"][0].get_pixel(4, 4) == INK, "growing keeps the drawing in the middle")
+	doc.resize(Vector2i(4, 4))
+	_check(doc.animations[0]["frames"][0].get_pixel(2, 2) == INK, "shrinking keeps the middle")
+	doc.undo()
+	_check(doc.size == Vector2i(16, 16) and doc.animations[0]["frames"][0].get_pixel(4, 4) == INK, "undo brings back the bigger frames")
+	doc.undo()
+	_check(doc.size == Vector2i(8, 8) and doc.animations[0]["frames"][0].get_pixel(0, 0) == INK, "undo brings back the first size")
 
 
 func _check(ok: bool, what: String) -> void:

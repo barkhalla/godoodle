@@ -38,7 +38,7 @@ placeholder_text = "doodle name"
 [node name="SizeOption" type="OptionButton" parent="Rows/FileBar" unique_id=1039951]
 unique_name_in_owner = true
 layout_mode = 2
-tooltip_text = "Frame size of a new doodle"
+tooltip_text = "Frame size. Changing it resizes every frame around its middle."
 selected = 2
 item_count = 7
 popup/item_0/text = "16 px"
@@ -574,3 +574,4 @@ ok_button_text = "Replace"
 [connection signal="pressed" from="Rows/Body/Tools/PaletteRow/LoadPalette" to="." method="_on_load_palette_pressed"]
 [connection signal="pressed" from="Rows/Body/Tools/PaletteRow/DefaultPalette" to="." method="_on_default_palette_pressed"]
 [connection signal="file_selected" from="PaletteDialog" to="." method="_on_palette_file_selected"]
+[connection signal="item_selected" from="Rows/FileBar/SizeOption" to="." method="_on_size_option_selected"]

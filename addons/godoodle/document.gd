@@ -269,6 +269,29 @@ func clear_frame() -> void:
 	changed.emit()
 
 
+## Frames grow or shrink around their middle.
+func resize(new_size: Vector2i) -> void:
+	drop()
+	if new_size == size or new_size.x < 1 or new_size.y < 1:
+		return
+	_remember()
+	@warning_ignore("integer_division")
+	var offset := (new_size - size) / 2
+	var from := Vector2i(maxi(-offset.x, 0), maxi(-offset.y, 0))
+	var to := Vector2i(maxi(offset.x, 0), maxi(offset.y, 0))
+	var kept := Rect2i(from, Vector2i(mini(size.x, new_size.x), mini(size.y, new_size.y)))
+	for entry in animations:
+		var resized: Array[Image] = []
+		for frame: Image in entry["frames"]:
+			var image := _blank(new_size)
+			image.blit_rect(frame, kept, to)
+			resized.append(image)
+		entry["frames"] = resized
+	size = new_size
+	selection = Rect2i()
+	changed.emit()
+
+
 func set_selection(area: Rect2i) -> void:
 	drop()
 	selection = area.intersection(Rect2i(Vector2i.ZERO, size))
@@ -584,11 +607,12 @@ func _state() -> Dictionary:
 		copy_of["frames"] = (entry["frames"] as Array).duplicate()
 		copy_of["durations"] = (entry["durations"] as Array).duplicate()
 		copies.append(copy_of)
-	return {"animations": copies, "animation": animation, "current": current}
+	return {"animations": copies, "animation": animation, "current": current, "size": size}
 
 
 func _restore(state: Dictionary) -> void:
 	animations.assign(state["animations"])
+	size = state["size"]
 	animation = state["animation"]
 	_pick(state["current"])
 	selection = Rect2i()

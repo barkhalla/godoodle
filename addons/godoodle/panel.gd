@@ -115,7 +115,7 @@ func request_open(path: String) -> void:
 
 
 func _new_doodle() -> void:
-	var pixels: int = %SizeOption.get_selected_id()
+	var pixels: int = %SizeOption.get_selected_id() if %SizeOption.selected >= 0 else 64
 	%NameEdit.text = _free_name("doodle")
 	var doc: Document = Document.create(Vector2i(pixels, pixels))
 	doc.smooth = %Smooth.button_pressed
@@ -146,6 +146,11 @@ func _refresh() -> void:
 		extra.queue_free()
 	for i in count:
 		%Frames.get_child(i).show_frame(i + 1, _doc.frames[i], _doc.marked.has(i), i == _doc.current)
+
+	var listed: int = %SizeOption.get_item_index(_doc.size.x) if _doc.size.x == _doc.size.y else -1
+	%SizeOption.select(listed)
+	if listed < 0:
+		%SizeOption.text = "%d x %d px" % [_doc.size.x, _doc.size.y]
 
 	%AnimOption.clear()
 	for entry in _doc.animations:
@@ -229,8 +234,8 @@ func _on_import_pressed() -> void:
 
 
 func _on_import_file_selected(path: String) -> void:
-	_import_image = Image.load_from_file(path)
-	if _import_image == null:
+	_import_image = Image.new()
+	if _import_image.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) != OK:
 		show_status("Could not read %s" % path.get_file())
 		return
 	_import_name = path.get_file().get_basename()
@@ -311,6 +316,14 @@ func _on_canvas_tool_requested(tool: int) -> void:
 func _on_size_changed(value: float) -> void:
 	%Canvas.brush_size = int(value)
 	%SizeLabel.text = "Size %d" % int(value)
+
+
+func _on_size_option_selected(index: int) -> void:
+	var pixels: int = %SizeOption.get_item_id(index)
+	var smaller := pixels < maxi(_doc.size.x, _doc.size.y)
+	%Play.button_pressed = false
+	_doc.resize(Vector2i(pixels, pixels))
+	show_status("Frames are now %d x %d px%s" % [pixels, pixels, ". Undo brings back what was cut off" if smaller else ""])
 
 
 func _on_smooth_toggled(on: bool) -> void:

@@ -54,6 +54,7 @@ var _select_from := Vector2i.ZERO
 var _drag_area := Rect2i()
 var _moving := false
 var _grab := Vector2i.ZERO
+var _shown_size := Vector2i.ZERO
 
 
 func _ready() -> void:
@@ -77,6 +78,9 @@ func set_document(value: Document) -> void:
 func refresh() -> void:
 	if document == null:
 		return
+	if document.size != _shown_size:
+		_shown_size = document.size
+		fit_view()
 	var playing := preview_index >= 0
 	var shown := clampi(preview_index, 0, document.frames.size() - 1) if playing else document.current
 	_texture = _show(_texture, document.frames[shown])

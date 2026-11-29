@@ -18,7 +18,8 @@ and Script. What you draw is saved as a PNG sheet and a `SpriteFrames` resource,
 
 ## Use
 
-1. Pick a frame size, press **New** and draw.
+1. Pick a frame size, press **New** and draw. Picking another size later resizes every frame
+   around its middle.
 2. Add frames with **New frame** or **Duplicate**. **Onion skin** shows the previous frame.
 3. **Save** writes `<name>.png` and `<name>.tres` to `res://assets/doodles`.
 4. **Save and add to scene** also adds an animated sprite to the open scene, under the selected
