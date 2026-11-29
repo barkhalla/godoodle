@@ -8,14 +8,21 @@ signal _answered(yes: bool)
 const Document := preload("document.gd")
 const Store := preload("store.gd")
 const Gif := preload("gif.gd")
+const Palette := preload("palette.gd")
 const THUMB := preload("frame_thumb.tscn")
+const SWATCH := preload("swatch.tscn")
 const SAVE_FOLDER_SETTING := "godoodle/save_folder"
+const PALETTE_SETTING := "godoodle/palette"
 const DEFAULT_SAVE_FOLDER := "res://assets/doodles"
 
 @export var max_import_frame := 1024
 ## GIFs are scaled up by a whole number until they are at least this many pixels.
 @export var gif_min_size := 256
 @export var max_sheet_size := 16384
+## Palettes with more colours than this get smaller swatches.
+@export var big_palette := 16
+@export var big_palette_columns := 8
+@export var small_swatch := Vector2(18, 18)
 
 ## Set by the plugin: takes a PNG path, returns its imported Texture2D.
 var import_png := Callable()
@@ -26,11 +33,17 @@ var _path := ""
 var _saving := false
 var _import_image: Image
 var _import_name := ""
+var _default_colors := PackedColorArray()
+var _palette_path := ""
 
 
 func _ready() -> void:
 	if _is_being_edited():
 		return
+	for swatch in %Palette.get_children():
+		_default_colors.append(swatch.color)
+	_apply_palette()
+	ProjectSettings.settings_changed.connect(_apply_palette)
 	_new_doodle()
 
 
@@ -313,6 +326,67 @@ func _on_color_changed(color: Color) -> void:
 func _on_color_picked(color: Color) -> void:
 	%ColorButton.color = color
 	%Canvas.color = color
+
+
+func _apply_palette() -> void:
+	var path: String = ProjectSettings.get_setting(PALETTE_SETTING, "")
+	if path == _palette_path:
+		return
+	_palette_path = path
+	%DefaultPalette.disabled = path.is_empty()
+	var colors := _default_colors
+	if not path.is_empty():
+		colors = Palette.load_file(path)
+		if colors.is_empty():
+			show_status("No colours found in %s" % path)
+			colors = _default_colors
+	for old in %Palette.get_children():
+		%Palette.remove_child(old)
+		old.queue_free()
+	var big := colors.size() > big_palette
+	%Palette.columns = big_palette_columns if big else 4
+	for color in colors:
+		var swatch := SWATCH.instantiate()
+		swatch.color = color
+		swatch.tooltip_text = "#" + color.to_html(false)
+		if big:
+			swatch.custom_minimum_size = small_swatch
+			swatch.inset = 1.0
+		swatch.picked.connect(_on_color_picked)
+		%Palette.add_child(swatch)
+
+
+func _on_load_palette_pressed() -> void:
+	%PaletteDialog.popup_centered_ratio(0.6)
+
+
+func _on_palette_file_selected(path: String) -> void:
+	var colors := Palette.load_file(path)
+	if colors.is_empty():
+		show_status("No colours found in %s" % path.get_file())
+		return
+	var local := ProjectSettings.localize_path(path)
+	if not local.begins_with("res://"):
+		local = _save_folder().path_join("palettes").path_join(path.get_file())
+		DirAccess.make_dir_recursive_absolute(local.get_base_dir())
+		if DirAccess.copy_absolute(path, local) != OK:
+			show_status("Could not copy the palette to %s" % local)
+			return
+		if Engine.is_editor_hint():
+			EditorInterface.get_resource_filesystem().scan()
+	_set_palette(local)
+	show_status("Palette %s: %d colours" % [local.get_file(), colors.size()])
+
+
+func _on_default_palette_pressed() -> void:
+	_set_palette("")
+	show_status("Default colours")
+
+
+func _set_palette(path: String) -> void:
+	ProjectSettings.set_setting(PALETTE_SETTING, path)
+	ProjectSettings.save()
+	_apply_palette()
 
 
 func _on_onion_toggled(on: bool) -> void:

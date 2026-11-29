@@ -3,6 +3,7 @@ extends Node
 
 const Document := preload("res://addons/godoodle/document.gd")
 const Gif := preload("res://addons/godoodle/gif.gd")
+const Palette := preload("res://addons/godoodle/palette.gd")
 const INK := Color(1, 0, 0, 1)
 
 var _failed := 0
@@ -16,6 +17,7 @@ func _ready() -> void:
 	_several_frames()
 	_animations_and_sheet()
 	_gif()
+	_palettes()
 	print("GODOODLE: %s" % ("OK" if _failed == 0 else "%d FAILED" % _failed))
 	get_tree().quit(1 if _failed else 0)
 
@@ -211,6 +213,21 @@ func _gif() -> void:
 			big.add_frame()
 		var file := FileAccess.open(OS.get_environment("GODOODLE_GIF_OUT"), FileAccess.WRITE)
 		file.store_buffer(Gif.encode(big.frames, [0.2, 0.2, 0.2, 0.5], true, 4))
+
+
+func _palettes() -> void:
+	var hex := Palette.parse("3f4328\r\n5F7132\n#94ad39\n\n3f4328\n")
+	_check(hex == PackedColorArray([Color("3f4328"), Color("5f7132"), Color("94ad39")]), "a .hex palette is read in order, without repeats")
+	var gpl := Palette.parse("GIMP Palette\nName: test\nColumns: 8\n#\n 63  67  40\tdark\n255 255 255\n")
+	_check(gpl == PackedColorArray([Color8(63, 67, 40), Color.WHITE]), "a .gpl palette skips its header")
+	var jasc := Palette.parse("JASC-PAL\n0100\n2\n63 67 40\n0 0 0\n")
+	_check(jasc == PackedColorArray([Color8(63, 67, 40), Color.BLACK]), "a JASC .pal palette skips its header")
+	var paint := Palette.parse(";paint.net Palette File\n;Colors: 1\nFF3F4328\n")
+	_check(paint == PackedColorArray([Color("3f4328")]), "a Paint.NET palette drops the alpha byte")
+	var image := Image.create(4, 2, false, Image.FORMAT_RGBA8)
+	image.fill_rect(Rect2i(0, 0, 2, 2), Color.RED)
+	image.fill_rect(Rect2i(2, 0, 2, 1), Color.BLUE)
+	_check(Palette.from_image(image) == PackedColorArray([Color.RED, Color.BLUE]), "a .png palette gives each colour once, skipping clear pixels")
 
 
 func _check(ok: bool, what: String) -> void:

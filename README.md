@@ -45,6 +45,12 @@ of 128 px and larger, and sprites added to a scene then use linear filtering.
 
 **Pen pressure** makes a tablet pen draw wider when pressed harder.
 
+**Palette…** swaps the colour swatches for your game's palette. It reads the files
+[Lospec](https://lospec.com/palette-list) offers: `.hex`, `.gpl`, `.pal`, Paint.NET `.txt` and the
+PNG images. A file from outside the project is copied to `palettes` in the save folder, so the
+whole team gets the same colours. **Default** goes back to the built-in ones. To try it, load
+`examples/palettes/comfy52.hex`, the palette of _The Runic Edda_.
+
 ### Keys
 
 These work when the canvas has focus.
@@ -90,7 +96,8 @@ down and hold the last frame. The result is in `examples/talk_bubble`; open `tal
 
 ## Settings
 
-Project Settings > Godoodle > Save Folder sets where new doodles are saved.
+Project Settings > Godoodle > Save Folder sets where new doodles are saved, and Palette holds the
+palette file that **Palette…** picked.
 
 ## Exporting your game
 
@@ -112,6 +119,7 @@ The addon is an editor tool and your game does not need it. To leave it out of b
 endorsed by the Godot Foundation.
 
 The talk bubble in `examples/talk_bubble` is from _The Runic Edda_ by Barkhalla Studios.
+The palette in `examples/palettes` is [comfy52](https://lospec.com/palette-list/comfy52) by bess, from Lospec.
 
 ## Develop
 

@@ -8,6 +8,7 @@ const SCREEN := "Godoodle"
 const IMPORT_WAIT_FRAMES := 600
 const SETTINGS := {
 	"godoodle/save_folder": ["res://assets/doodles", TYPE_STRING, PROPERTY_HINT_DIR],
+	"godoodle/palette": ["", TYPE_STRING, PROPERTY_HINT_FILE, "*.hex,*.gpl,*.pal,*.txt,*.png"],
 }
 
 var _panel: Control
@@ -21,7 +22,7 @@ func _enter_tree() -> void:
 		if not ProjectSettings.has_setting(setting):
 			ProjectSettings.set_setting(setting, spec[0])
 		ProjectSettings.set_initial_value(setting, spec[0])
-		ProjectSettings.add_property_info({"name": setting, "type": spec[1], "hint": spec[2]})
+		ProjectSettings.add_property_info({"name": setting, "type": spec[1], "hint": spec[2], "hint_string": spec[3] if spec.size() > 3 else ""})
 
 	_panel = PANEL.instantiate()
 	_panel.import_png = _import_png
@@ -55,7 +56,10 @@ func _get_plugin_name() -> String:
 
 
 func _get_plugin_icon() -> Texture2D:
-	return load("res://addons/godoodle/icon.svg")
+	# Drawn at the editor scale, which an imported SVG doesn't follow.
+	var image := Image.new()
+	image.load_svg_from_string(FileAccess.get_file_as_string("res://addons/godoodle/icon.svg"), EditorInterface.get_editor_scale())
+	return ImageTexture.create_from_image(image)
 
 
 func _get_unsaved_status(for_scene: String) -> String:
